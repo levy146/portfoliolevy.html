@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><script src="chrome-extension://nimlmejbmnecnaghgmbahmbaddhjbecg/libs/extend-native-history-api.js"></script><script src="chrome-extension://nimlmejbmnecnaghgmbahmbaddhjbecg/libs/requests.js"></script><!-- frame-runtime --><head><meta data-k="" charset="utf-8"><meta data-k="" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title data-k="">Nguyen Do Le Vy – Portfolio</title><meta data-k="" name="claude:search" content="Portfolio of Nguyen Do Le Vy, a Technology Innovation student in Ho Chi Minh City. Filter work by Business, Product and Project Management, Marketing and Communications, Event and Production Operations, or Projects. Each entry shows role, responsibilities, output and a swipeable photo gallery. Elegant plum and pale layout, serif headings."><link data-k="" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;family=Be+Vietnam+Pro:wght@300;400;500&amp;display=swap" rel="stylesheet"><style data-k="">
+:root{--bg:#f2f2ef;--ink:#17171b;--mute:#7b766d;--line:#d9d8d2;--plum:#2c1620;--pi:#efe9e4;--blush:#c9a9a6;--serif:"Playfair Display","Times New Roman",serif;--sans:"Be Vietnam Pro","Helvetica Neue",Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121115;--ink:#ece9e4;--mute:#9b958b;--line:#2b2a2f}}
+:root[data-theme="dark"]{--bg:#121115;--ink:#ece9e4;--mute:#9b958b;--line:#2b2a2f}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+.hero{background:var(--plum);color:var(--pi);min-height:78vh;display:flex;flex-direction:column;justify-content:space-between;padding:28px clamp(20px,6vw,80px) 40px}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--blush)}
+.hero h1{font:400 clamp(40px,8.5vw,120px)/1.02 var(--serif);margin:10vh 0 0;letter-spacing:-.02em}
+.hero h1 i{display:block;padding-left:.7em}
+.hero p{max-width:50ch;font:italic 400 clamp(16px,2.2vw,24px)/1.5 var(--serif);text-wrap:balance;margin:32px 0 0;color:var(--blush)}
+.deg{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:4px 0;margin:26px 0 0;font-size:14px;letter-spacing:.03em;color:var(--pi)}
+.deg span:not(:last-child)::after{content:"\00b7";margin:0 12px;color:var(--blush)}
+.rule{height:1px;background:var(--blush);opacity:.4;margin:28px 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:14px;opacity:.85}
+main{max-width:1120px;margin:0 auto;padding:40px clamp(20px,6vw,60px) 0}
+.sw{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;padding:14px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.sw button{background:none;color:var(--mute);border:1px solid transparent;border-radius:99px;padding:8px 18px;cursor:pointer;white-space:nowrap;font-size:15px}
+.sw button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.lead{font:400 clamp(24px,3vw,33px)/1.35 var(--serif);max-width:28ch;margin:56px 0 6px}
+.sub{color:var(--mute);margin:56px 0 40px}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 48px;padding:44px 0;border-top:1px solid var(--line)}
+.row.solo{grid-template-columns:minmax(0,62ch)}
+.per{font-size:14px;color:var(--mute);margin:0 0 8px}
+.row h3{font:500 clamp(25px,3vw,31px)/1.25 var(--serif);margin:0}
+.org{color:var(--mute);margin:4px 0 16px}
+.txt ul{margin:0 0 20px;padding-left:18px}.txt li{margin:0 0 6px}
+.out{border-left:2px solid var(--blush);padding-left:16px}
+.out b{display:block;font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.out div{font:italic 400 18px/1.5 var(--serif)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:thin;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.track.g{scroll-snap-type:none;cursor:grabbing;user-select:none}
+figure{position:relative;margin:0;flex:0 0 84%;scroll-snap-align:start}
+.track:has(figure:only-child) figure{flex-basis:100%}
+figure img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#fff}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.ed [contenteditable]{outline:1px dashed var(--line);outline-offset:3px;min-height:1.4em}
+.ed [contenteditable]:empty::before,.ed li:empty::before{content:attr(data-ph);color:var(--mute)}
+.cap{width:100%;margin-top:8px;border:0;border-bottom:1px solid var(--line);background:none;padding:4px 0}
+.x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.add{flex:0 0 40%;aspect-ratio:4/3;border:1px dashed var(--mute);display:grid;place-items:center;text-align:center;color:var(--mute);cursor:pointer;padding:10px}
+.add input{display:none}
+.sec{font:italic 400 26px var(--serif);margin:56px 0 0}
+.doc{display:grid;place-items:center;aspect-ratio:4/3;background:#fff;color:#17171b;text-align:center;padding:12px;font-size:14px}
+.act{display:flex;gap:10px;margin-top:16px;font-size:13px}
+.act button,.dr{background:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;cursor:pointer}
+.dr{display:inline-block;color:var(--mute);margin-bottom:10px;font-size:13px}
+.tb{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;background:var(--ink);color:var(--bg);padding:8px;border-radius:24px;z-index:9;font-size:14px}
+.tb .menu{position:absolute;bottom:calc(100% + 8px);right:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:250px;display:grid;gap:2px;text-align:left}
+.tb .menu button{border:0;border-radius:8px;color:var(--ink);text-align:left;padding:9px 12px}
+.tb .menu button:hover:not(:disabled){background:var(--line)}
+.tb .menu button:disabled{color:var(--mute);cursor:default}
+.tb .menu .note{color:var(--mute);font-size:13px;line-height:1.4;padding:8px 12px}
+.tb button{background:none;border:1px solid currentColor;border-radius:99px;padding:6px 14px;cursor:pointer;color:inherit}
+.cred{margin:80px 0 0;border-top:1px solid var(--ink);padding-top:24px}
+.cred h2{font:italic 400 26px var(--serif);margin:0}
+.cred ul{list-style:none;margin:16px 0 0;padding:0}
+.cred li{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cred li span:last-child{color:var(--mute);white-space:nowrap}
+footer{background:var(--plum);color:var(--pi);margin-top:110px;padding:72px clamp(20px,6vw,80px) calc(110px + env(safe-area-inset-bottom,0px))}
+footer h2{font:400 clamp(26px,4.5vw,52px)/1.1 var(--serif);margin:0 0 36px}
+footer a{display:block;font-size:20px;padding:6px 0;text-decoration-color:var(--blush)}
+@media (max-width:780px){.row,.row.solo{grid-template-columns:minmax(0,1fr)}.cred li{flex-direction:column;gap:2px}}
+.row.aw,.row.aw.solo{grid-template-columns:150px minmax(0,1fr);gap:6px 40px;padding:26px 0}
+.ct{display:flex;flex-wrap:wrap;gap:0 16px;align-items:baseline;padding:5px 0}
+.ct span{min-width:110px;color:var(--blush);font-size:15px}
+.ct a{font-size:18px;padding:0}
+.row.aw .txt{display:contents}
+.row.aw .txt>*{grid-column:2}
+.row.aw .per{grid-column:1;grid-row:1/span 6;padding-top:5px;margin:0}
+.row.aw h3{font-size:clamp(21px,2.3vw,25px)}
+.row.aw .org{margin:2px 0 8px}
+.row.aw ul{margin:0 0 8px}
+@media (max-width:780px){.row.aw,.row.aw.solo{grid-template-columns:minmax(0,1fr)}.row.aw .txt>*,.row.aw .per{grid-column:1}.row.aw .per{grid-row:auto}}
+</style></head><!-- /frame-runtime --><!-- frame-runtime --><!-- /frame-runtime --><!-- frame-runtime --><!-- /frame-runtime --><!-- frame-runtime --><!-- /frame-runtime -->
+
+
+
+
+
+
+
+<body>
+<header class="hero" data-k="">
+  <div class="top"><span>Portfolio</span><span>Ho Chi Minh City</span></div>
+  <div>
+    <h1>Nguyen<i>Do Le Vy</i></h1>
+    <p>Outstanding graduate in Technology Innovation with hands-on experience in product, project management, marketing and operations.</p>
+    <div class="deg"><span>Bachelor of Technology Innovation</span><span>University of Economics Ho Chi Minh City (UEH)</span><span>GPA 3.65/4.0</span></div>
+    <div class="rule"></div>
+    <div class="bar"><span>Business, Product &amp; Project Management</span><span>Marketing &amp; Communications</span><span>Event &amp; Production Operations</span></div>
+  </div>
+</header>
+<main data-k="">
+  
+  <div id="app" class=""></div>
+  <section class="cred" aria-label="Recognition">
+    <h2>Recognition</h2>
+    <ul>
+      <li><span>Top 3 Vietnam, AI Ready ASEAN Youth Challenge (AquaSafe)</span><span>2026</span></li>
+      <li><span>Finalist, MDS Datathon Challenge (ZaloPay case)</span><span>2025</span></li>
+      <li><span>A Prize (Top 2%), Student Scientific Research Competition</span><span>2025</span></li>
+      <li><span>Top 3, UEH CTD Debate</span><span>UEH</span></li>
+    </ul>
+  </section>
+</main>
+<footer data-k="">
+  <h2>Get in touch</h2>
+  <div class="ct"><span>Gmail</span><a href="mailto:levywork05@gmail.com">levywork05@gmail.com</a></div>
+  <div class="ct"><span>Phone/Zalo</span><a href="tel:+84935479479">0935 479 479</a></div>
+  <div class="ct"><span>LinkedIn</span><a href="https://www.linkedin.com/in/le-vy-725384300/" rel="noopener">linkedin.com/in/le-vy-725384300</a></div>
+</footer>
+<script id="data" data-k="" type="application/json">{"items":[{"id":"a1","cat":"business","per":"Aug 2026 – Jan 2027","role":"Product Trainee","org":"MoMo Talent","bul":["Gathered requirements from Operations, Business and Tech stakeholders and turned pain points into PRDs, user stories and acceptance criteria.","Worked with developers, designers and QA on backlog management and UAT."],"out":"4 features launched that streamlined daily operations workflows.","photos":[{"src":"/_blob/3699cf610fc7d2c028da5b347a7ba414","cap":""},{"src":"/_blob/26c9abe2cc49870727e5cab5005f9bc7","cap":""},{"src":"/_blob/f91d225b3f2afaeb0b09407ca9bf411e","cap":"Product \"Hoàn tiền mua sắm\" in Momo App"}]},{"id":"a2","cat":"business","per":"Aug – Nov 2025","role":"Project Coordinator","org":"CCX Partner","bul":["Invited and followed up with partners and enterprise attendees by email and phone.","Coordinated venues and operations for VTG, VietnamPlas and VPPNext 2025, and connected with executives across 9 exhibitor booths."],"out":"3 seminars at SECC with 50+ managers attending; supported on-site B2B contract signings.","photos":[{"src":"/_blob/e9da46855494f33a417820edd1996a51","cap":""},{"src":"/_blob/22d898d4d691b913b38b6e0e82dd67db","cap":""},{"src":"/_blob/8fd9c5479bf213a55d386ecf8d527776","cap":""},{"src":"/_blob/a870f6fc43feef6cadcd468b187720e8","cap":""}]},{"id":"a3","cat":"business","per":"Mar – Jul 2025","role":"Admissions Consultant","org":"International School of Business, UEH","bul":["Advised students and parents on the Western Sydney and Global Pathways programmes through the admissions journey.","Ran recruitment events, campus tours and information sessions."],"out":"300+ prospects invited to admission seminars; 30 students guided through application submission.","photos":[{"src":"/_blob/1b85aa072c315fa65cf576878b08e6ac","cap":""},{"src":"/_blob/695edb650d9888f533538ce5eac5b697","cap":""}]},{"id":"b1","cat":"marketing","per":"Aug 2024 – Aug 2025","role":"Marketing","org":"Jacob Photography","bul":["Developed and executed communication strategies aligned with the brand identity.","Managed and optimised social media content to improve engagement.","Contributed to photoshoots and produced visual assets."],"out":"","photos":[{"src":"/_blob/1c1e9cb8babcefbb524ce3c5a3d25b56","cap":""}]},{"id":"b2","cat":"marketing","per":"2024 · 2025 · 2026 (freelance)","role":"Media Lead","org":"InnoEx","bul":["Led media coverage for one of Vietnam’s largest annual innovation expos (30,000 attendees, 300 companies, 60+ countries).","Executed the media communication plan on a live event schedule and coordinated volunteers.","Social: Fanpage InnoEx, BSSC"],"out":"2025: 10 real-time reels, averaging 2,000+ views each.","photos":[{"src":"/_blob/590854af74306c25415b82abe2d9188d","cap":""},{"src":"/_blob/267f24c493b9d4b9421d675e8c67dee9","cap":""},{"src":"/_blob/5648bcfdb531eb21549b56badcdf42f2","cap":""},{"src":"/_blob/9896b66ec5f76a69acbce996477f9945","cap":""},{"src":"/_blob/e8ab5c7bcd3bd34cd8e3bfe951e1ecb3","cap":""}]},{"id":"b3","cat":"marketing","per":"2026 (freelance)","role":"Guest Coordinator","org":"Aquafina Vietnam International Fashion Week","bul":["Coordinated high-profile guests and on-site logistics.","Worked with organisers, volunteers and stakeholders to keep on-ground operations running smoothly."],"out":"","photos":[{"src":"/_blob/64c13de36a0c4b0e7c0540f7ef901a41","cap":""},{"src":"/_blob/e7f9fc5f003391037815f48e1deeaad1","cap":""}]},{"id":"c1","cat":"operations","per":"","role":"Wedding Coordinator","org":"","bul":["Vendor & Venue Coordination: Coordinated with vendors and venue teams on preparation, setup, and event operations.","Timeline Management: Ensured wedding activities followed the planned timeline and event flow.","Guest Coordination: Welcomed, guided, and assisted guests with reception and seating arrangements.","On-site Operations: Monitored event execution and handled unexpected situations to ensure smooth operations."],"out":"","photos":[{"src":"/_blob/f6f623b77262739196070090cf4d258c","cap":""},{"src":"/_blob/2fa69bb8cc6ba43c3fdc9aa665a77b23","cap":""}],"draft":false},{"id":"c2","cat":"operations","per":"","role":"Production Assistant","org":"FPDB Creative (Vinamilk Project)","bul":["Talent Management: Coordinated and managed talents throughout the shooting process.","Production Support: Supported on-set operations and coordinated across teams to ensure smooth production workflow.","Risk Management: Monitored potential risks and handled unexpected situations during production."],"out":"","photos":[{"src":"/_blob/c61ad7b22a893afe903af19e24753cf6","cap":""}],"draft":true},{"id":"c3","cat":"operations","per":"Aug 2023 – May 2026","role":"Project Development","org":"Study, Scientific Research and International Relations Dept., UEH Youth Union","bul":["Coordinated planning and delivery of academic, innovation and international programmes with university departments, corporate partners and delegations.","Wrote proposals, agendas, MC scripts and speaker briefings; designed Mailchimp and sponsor outreach content.","Sole committee member hosting short-term delegations from Japan, Singapore and China."],"out":"5+ large-scale events, including UEH Student Research Festival 2025 (2,000+ award recipients), UEH MUN 2025, HSBC Competition and Green Campus Hackathon.","photos":[{"src":"/_blob/d6ac76793a65178c3977c9c728920442","cap":"UEH Debate"},{"src":"/_blob/41361221c141a54813e83825a6f5c550","cap":"Gala trao giải Đề tài Môn học Xuất sắc"},{"src":"/_blob/1b68ad9b1a882ac2b4eb52a930694764","cap":"SSEAYP (Ship for Southeast Asian and Japanese Youth Program)"},{"src":"/_blob/08727de71c33750593373f9d79f1bc09","cap":"Hội nghị Mô phỏng Liên Hiệp Quốc MUN"},{"src":"/_blob/96df117a8ea69d74f1d05709f3c289c4","cap":"UEH Debate"},{"src":"/_blob/4b85d26fac1cfadf9970c266ab92a2cf","cap":"Liên hoan Nghiên cứu Khoa Học Sinh viên"}]},{"id":"d1","cat":"projects","per":"2026","role":"AquaSafe","org":"AI flood forecasting and response","bul":["Led the product from community research to target users, features (LSTM forecasting, multi-channel alerts, real-time dashboard) and a pilot-to-ASEAN rollout plan."],"out":"Top 3 Vietnam, AI Ready ASEAN Youth Challenge 2026.","photos":[{"src":"/_blob/718b0ebf9321f4fed64403a4bb269b88","cap":""}]},{"id":"d2","cat":"projects","per":"2025","role":"ZaloPay AI Bot Detection","org":"MDS Datathon Challenge finalist","bul":["Defined fraud pain points, stakeholders and success metrics, then designed the workflow from ML model to dashboard, including ROI and MLOps."],"out":"100% bot recall, positive ROI (about 110–168M VND a month), less manual review.","photos":[{"src":"/_blob/f389ed13ee71279324ed52db3d351256","cap":""},{"src":"/_blob/ba8beb6bd3161cbdf8ee74953a3e1ae3","cap":""},{"src":"/_blob/5c9c0de40eb53939147aafaffb34d670","cap":""},{"src":"/_blob/58f9d4e30ef26b5b4a66d78db09dbc5e","cap":""},{"src":"/_blob/36f0db21a4e5c75226a56f70c41ee512","cap":""},{"src":"/_blob/9b521024055f7fdc39e5c2389d09050a","cap":""},{"src":"/_blob/bba536c581c5c46691c96172342bfd28","cap":""},{"src":"/_blob/729975249cc8392c7636deadc44a37b5","cap":""},{"src":"/_blob/fd7cde78bef3c8badc316cc99770d5de","cap":""},{"src":"/_blob/b1b243d000bd39ba87e0a4d057e7e9c8","cap":""},{"src":"/_blob/a8f6190e4b73d2932f5d6951b3eb5b03","cap":""},{"src":"/_blob/60d52f7928d306e8e5c81b2df11f20ea","cap":""},{"src":"/_blob/94a4f97e6b95cb10eb1f02508ac96ea9","cap":""},{"src":"/_blob/2cc628b8fa0c750b2e22d07259d8386c","cap":""},{"src":"/_blob/2fff2ede60199da7cea2858bf184733f","cap":""},{"src":"/_blob/8e9bf41e3729502141c9ba2518f2f6e2","cap":""},{"src":"/_blob/008afef4032a69d9ad110f203241ef86","cap":""},{"src":"/_blob/c8f111192a0461e497909f0f0269431c","cap":""},{"src":"/_blob/622bd4b2840b9f00088b3da976f61f7b","cap":""},{"src":"/_blob/c6bd1a74135d5cc76e442900e698b14f","cap":""}]},{"id":"d3","cat":"projects","per":"2025","role":"BankChurn","org":"Power BI project","bul":["Built an ETL pipeline and Power BI dashboard for 10,127 banking customers; used K-Means clustering to find churn drivers and proposed retention strategies."],"out":"","photos":[{"src":"/_blob/47e2983f8e3c786ed98c58bf32f44bde","cap":""},{"src":"/_blob/e46aef8bc91262dcf0eb089029e5f346","cap":""},{"src":"/_blob/1da18784312582816a45eeeff0a79314","cap":""},{"src":"/_blob/fb046b81ee520a3dfd19d6c08d97db72","cap":""},{"src":"/_blob/ca0c283d26ac1069aeda28a82fb54fc4","cap":""},{"src":"/_blob/5d9218170b15d8420b27e5aa23bd79c8","cap":""},{"src":"/_blob/cf49167f31ad8aec7afced328ea177f1","cap":""},{"src":"/_blob/82d31ef34e14de06af3d0879bdf08a1e","cap":""},{"src":"/_blob/fb034553ac4939db9e234519d2120fc6","cap":""},{"src":"/_blob/ca05ff010bce3c4e8a4392ec59bdff67","cap":""},{"src":"/_blob/139674a211a409fd255731cf29e932d5","cap":""},{"src":"/_blob/32ded58ce18630b5f7a418857d5b381e","cap":""},{"src":"/_blob/0919ac50b8bf4b27860a794181be6e04","cap":""},{"src":"/_blob/4465743d8f32dfe94e590265f99568ad","cap":""},{"src":"/_blob/77e41b5ee0a4f54dcb47e15945fb3adf","cap":""},{"src":"/_blob/89049f4e1cb3ce91f15d357d198bf790","cap":""},{"src":"/_blob/58881afe107a1f5d302714bbd1786529","cap":""},{"src":"/_blob/4e581837cbadc8022f5740313e332a6c","cap":""},{"src":"/_blob/6f6ae4d44a575162f866eda964c5cf50","cap":""},{"src":"/_blob/04e26eadc756237d1d25e789dca22e31","cap":""}]},{"id":"d4","cat":"projects","per":"2025","role":"MoMo SME Wallet","org":"Go-to-market strategy","bul":["Market research, customer segmentation and competitive analysis to define positioning and an adoption path for an SME financial platform."],"out":"Graded A+.","photos":[{"src":"/_blob/ab6acd9f11d606db84843025e9e3cc89","cap":""},{"src":"/_blob/3caed0af8888f1f8ae9495bd7185842e","cap":""},{"src":"/_blob/63f2cdb3aa2ebb256bc46ff30079fafe","cap":""},{"src":"/_blob/b5d39b242b784ff3b48b28f47b20b101","cap":""},{"src":"/_blob/2977d907367f9dd42026e23c28095fe5","cap":""},{"src":"/_blob/fae419a0d2873131fc208a325fc0a368","cap":""},{"src":"/_blob/bc4268cfa8b9b7487a4671f1cce2a292","cap":""},{"src":"/_blob/242c83a299fcbceeeaf3c9546a90b719","cap":""},{"src":"/_blob/50868f114b9f122aab5efdfa10bbe0fa","cap":""},{"src":"/_blob/4884cb5ac84ac7c8e0f8647dc29a824a","cap":""},{"src":"/_blob/9826a4128fa1118bbc950d62126cff7a","cap":""},{"src":"/_blob/2d75b1efb5097108f107bddc0d82e961","cap":""},{"src":"/_blob/5e5092421fd9cea7748e80bc55bf6cb9","cap":""},{"src":"/_blob/5207d70dcd4fbf4f1ed9605746658584","cap":""},{"src":"/_blob/66454f0b88927e55312a541a05aa4418","cap":""},{"src":"/_blob/20a72baca5c8088e6bac6eb2573ece75","cap":""},{"src":"/_blob/24db80c7d6f5e78e5b6652f28678ab60","cap":""},{"src":"/_blob/cf10d73f781fa05d4baa8a80f5d86dbc","cap":""},{"src":"/_blob/5afe3cddffe8452fea81063cb09232ad","cap":""},{"src":"/_blob/6a09033f89bb53abd7393ad945eeda53","cap":""}]},{"id":"d5","cat":"projects","per":"2026","role":"BconSpark","org":"Enterprise digital innovation and transformation strategy","bul":["Researched the company with McKinsey 7S and Schein’s models and proposed a digital workplace to drive internal AI adoption."],"out":"3-stage deployment roadmap, multi-tier governance model and an 18+ KPI framework.","photos":[{"src":"/_blob/7053b36dc918c71a6cf2626d60549a7c","cap":""},{"src":"/_blob/87a7225b4f44ecee78d9bfd7bdb7bb46","cap":""},{"src":"/_blob/67083175f32390080575770f91a0a596","cap":""},{"src":"/_blob/00e75bd9448b8c190e449fab1b2fa49a","cap":""},{"src":"/_blob/2dc1585af69b258f7dd8e815563cc04a","cap":""},{"src":"/_blob/ceff81cfbcbfd3058ef6d3e3876ae75e","cap":""},{"src":"/_blob/06efb6a4afc731fc1ed1bc456ecc2327","cap":""},{"src":"/_blob/35d616c921ea6a1c34ee68fa11ba5063","cap":""},{"src":"/_blob/3d28b9af6059087b2eb991355a322018","cap":""},{"src":"/_blob/e847fc14e9c3f37269e96ff21a2b2870","cap":""},{"src":"/_blob/b3c8b4a3277cc5301a0bdb0f327b8e24","cap":""},{"src":"/_blob/e70edf0baa4e257ea1bfae807e3ff112","cap":""},{"src":"/_blob/f52c05dc40573ba08a4e553e0ca9938b","cap":""},{"src":"/_blob/dd25d3812a3d64b6d9dc6873aab6692f","cap":""},{"src":"/_blob/8ed19e3ccb1fdd7de8b4cd9fc39af156","cap":""},{"src":"/_blob/a7542ea27f67ba2e277272dd0c5bb124","cap":""},{"src":"/_blob/277fd72f400746fa8ebd5e3cfd5af22d","cap":""}]},{"id":"w1","cat":"awards","per":"2026","role":"Top 3 Vietnam","org":"AI Ready ASEAN Youth Challenge 2026, organised by AI Singapore","bul":["AquaSafe: an AI-powered flood forecasting and disaster response solution, recognised for innovation, practicality and regional scalability."],"out":"Top 3 Vietnam","photos":[]},{"id":"w2","cat":"awards","per":"2025","role":"Finalist","org":"MDS Datathon Challenge 2025 (ZaloPay case)","bul":["AI-driven bot detection proposal for fraud prevention and digital payment security."],"out":"Finalist","photos":[]},{"id":"w3","cat":"awards","per":"2025","role":"A Prize (Top 2%)","org":"Student Scientific Research Competition","bul":["The Impact of Artificial Intelligence on Open Innovation in University Project Management: A Perspective of Project Leaders."],"out":"A Prize, top 2%","photos":[]},{"id":"w4","cat":"awards","per":"2024","role":"B Prize","org":"Student Scientific Research Competition","bul":["Factors Affecting the Innovative Capacity of Students in Ho Chi Minh City (linear regression analysis)."],"out":"B Prize","photos":[]},{"id":"w5","cat":"awards","per":"","role":"Top 3","org":"UEH CTD Debate","bul":["Recognised for analytical thinking, problem-solving and communication."],"out":"Top 3","photos":[]},{"id":"w6","cat":"awards","per":"2023 – 2026","role":"MC & Event Leader","org":"UEH events","bul":["Led event coordination, stakeholder management and public speaking for multiple UEH events."],"out":"","photos":[]},{"id":"w7","cat":"awards","per":"","role":"Volunteer","org":"Social impact projects","bul":["Supported flood-affected communities in Central Vietnam, organised aid distribution and joined community resilience initiatives."],"out":"","photos":[]}]}</script>
+<script data-k="">
+(function(){
+var CATS={all:"All experience",projects:"Projects",awards:"Awards & Activities",business:"Business, Product & Project Management",marketing:"Marketing & Communications",operations:"Event & Production Operations"};
+var src=document.getElementById("data").textContent,D=JSON.parse(src),app=document.getElementById("app");
+var edit=false,can=false,view="all",msg="";
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function ef(tag,cls,it,f,ph){var e=h(tag,cls,it[f]);e.dataset.f=f;e.dataset.ph=ph;if(edit)e.contentEditable=true;else if(!it[f])e.hidden=true;return e}
+function fld(a,f){return a.querySelector("[data-f="+f+"]")}
+function sync(){if(!edit)return;app.querySelectorAll("article").forEach(function(a){var it=D.items.find(function(x){return x.id==a.dataset.id});if(!it)return;["role","org","per","out"].forEach(function(f){it[f]=fld(a,f).textContent.trim()});it.bul=[].map.call(fld(a,"bul").children,function(l){return l.textContent.trim()}).filter(Boolean)})}
+function shrink(f){return createImageBitmap(f).then(function(b){var k=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return new Promise(function(r){c.toBlob(function(x){r(x||f)},"image/jpeg",.86)})}).catch(function(){return f})}
+function upload(it,files){sync();claude.use("assets").then(function(A){if(!A){msg="Uploads are not available here.";render();return}
+  var chain=Promise.resolve();msg="Uploading…";render();
+  [].forEach.call(files,function(f){var pdf=f.type=="application/pdf"||/\.pdf$/i.test(f.name);chain=chain.then(function(){return pdf?pages(f):[f]}).then(function(list){return list.reduce(function(c,b){return c.then(function(){var raw=pdf&&b===f;return(pdf?Promise.resolve(b):shrink(b)).then(function(x){return A.upload(x)}).then(function(r){it.photos.push(raw?{src:r.url,cap:"",pdf:1}:{src:r.url,cap:""})})})},Promise.resolve())})});
+  chain.then(function(){msg="Photos added. Press Save to keep them.";render()}).catch(function(e){msg="Upload failed: "+(e&&e.message||"error");render()})})}
+function pages(f){var V="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  return(window.pdfjsLib?Promise.resolve():new Promise(function(ok,no){var s=document.createElement("script");s.src=V+"pdf.min.js";s.dataset.dyn=1;s.onload=ok;s.onerror=no;document.head.append(s)})).then(function(){pdfjsLib.GlobalWorkerOptions.workerSrc=V+"pdf.worker.min.js";return f.arrayBuffer()}).then(function(buf){return pdfjsLib.getDocument({data:buf}).promise}).then(function(doc){var out=[],n=Math.min(doc.numPages,20),c=Promise.resolve();
+    function add(i){c=c.then(function(){return doc.getPage(i)}).then(function(pg){var v=pg.getViewport({scale:1}),vp=pg.getViewport({scale:1600/Math.max(v.width,v.height)}),cv=document.createElement("canvas"),x=cv.getContext("2d");cv.width=vp.width;cv.height=vp.height;x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);return pg.render({canvasContext:x,viewport:vp}).promise.then(function(){return new Promise(function(r){cv.toBlob(r,"image/jpeg",.88)})})}).then(function(b){out.push(b)})}
+    for(var i=1;i<=n;i++)add(i);return c.then(function(){return out})}).catch(function(){return[f]})}
+function drag(t){var d,x,s;
+  t.onpointerdown=function(e){if(e.pointerType!="mouse"||e.target.closest("input,button,label"))return;d=1;x=e.clientX;s=t.scrollLeft;t.classList.add("g");t.setPointerCapture(e.pointerId)};
+  t.onpointermove=function(e){if(d)t.scrollLeft=s-(e.clientX-x)};
+  t.onpointerup=t.onpointercancel=function(){d=0;t.classList.remove("g")}}
+function gal(it){var t=h("div","track");
+  it.photos.forEach(function(p,i){var f=h("figure"),im=h("img");if(p.pdf){var dl=h("a","doc","Open PDF document");dl.href=p.src;dl.target="_blank";dl.rel="noopener";f.append(dl)}else{im.src=p.src;im.alt=p.cap||it.role;im.loading="lazy";im.draggable=false;f.append(im)}
+    if(edit){var c=h("input","cap");c.value=p.cap||"";c.placeholder="Caption";c.oninput=function(){p.cap=c.value};var x=h("button","x","×");x.type="button";x.setAttribute("aria-label","Remove photo");x.onclick=function(){sync();it.photos.splice(i,1);render()};f.append(c,x)}
+    else if(p.cap)f.append(h("figcaption","",p.cap));
+    t.append(f)});
+  if(edit&&it.cat!="awards"){var l=h("label","add","+ Add photos"),i=h("input");i.type="file";i.accept="image/*,application/pdf";i.multiple=true;i.onchange=function(){if(i.files.length)upload(it,i.files)};l.append(i);t.append(l)}
+  drag(t);return t}
+function card(it){var aw=it.cat=="awards",a=h("article","row"+(aw?" aw":"")+(it.photos.length||(edit&&!aw)?"":" solo")),t=h("div","txt");a.dataset.id=it.id;
+  if(edit&&it.draft)t.append(h("span","dr","Draft: hidden from visitors"));
+  var u=h("ul");u.dataset.f="bul";(it.bul.length?it.bul:(edit?[""]:[])).forEach(function(b){var l=h("li","",b);l.dataset.ph="Add what you did";u.append(l)});if(edit)u.contentEditable=true;
+  var o=h("div","out");o.append(h("b","","Output"),ef("div","",it,"out","Result or number to highlight"));if(!edit&&!it.out)o.hidden=true;
+  t.append(ef("p","per",it,"per","Period"),ef("h3","",it,"role","Role"),ef("div","org",it,"org","Organisation"),u,o);
+  if(edit){var ac=h("div","act"),d=h("button","","Delete"),p=h("button","",it.draft?"Publish":"Make draft");d.type=p.type="button";
+    d.onclick=function(){sync();D.items=D.items.filter(function(x){return x!==it});render()};p.onclick=function(){sync();it.draft=!it.draft;render()};ac.append(p,d);t.append(ac)}
+  a.append(t);if(it.photos.length||(edit&&!aw))a.append(gal(it));return a}
+function key(s){s=(s||"").toLowerCase();if(/\b(now|present)\b|nay|hiện tại/.test(s))return 1e9;var y=(s.match(/20\d\d/g)||[]).map(Number);if(!y.length)return 0;var M=0,b=-1,q;"jan feb mar apr may jun jul aug sep oct nov dec".split(" ").forEach(function(m,j){q=s.lastIndexOf(m);if(q>b){b=q;M=j+1}});var r=/(?:tháng|th)\s*(\d{1,2})|(\d{1,2})\s*\/\s*20\d\d/g,m;while((m=r.exec(s))){var n=+(m[1]||m[2]);if(n>=1&&n<=12&&m.index>b){b=m.index;M=n}}return Math.max.apply(0,y)*12+M}
+function render(){app.innerHTML="";app.className=edit?"ed":"";
+  var nav=h("nav","sw");nav.setAttribute("aria-label","Choose a category");
+  Object.keys(CATS).forEach(function(k){var b=h("button","",CATS[k]);b.type="button";b.setAttribute("aria-pressed",k==view);b.onclick=function(){sync();view=k;try{history.replaceState(null,"",k=="all"?location.pathname+location.search:"#"+k)}catch(e){}render()};nav.append(b)});
+  app.append(nav);
+  function grp(fn,title){var l=D.items.filter(function(it){return fn(it)&&(edit||!it.draft)}).map(function(x,i){return[x,i]}).sort(function(a,b){return key(b[0].per)-key(a[0].per)||a[1]-b[1]});if(title&&l.length)app.append(h("h2","sec",title));l.forEach(function(p){app.append(card(p[0]))})}
+  if(view=="all"){grp(function(it){return it.cat!="projects"&&it.cat!="awards"},"Work experience");grp(function(it){return it.cat=="projects"},"Projects");grp(function(it){return it.cat=="awards"},"Awards & Activities")}else grp(function(it){return it.cat==view});
+  if(can){var tb=h("div","tb");
+    function btn(l,fn){var b=h("button","",l);b.type="button";b.onclick=fn;tb.append(b)}
+    if(!edit){if(msg)tb.append(h("span","",msg));btn("Edit page",function(){edit=true;msg="";menu=false;render()});
+      var mb=h("button","","⋯");mb.type="button";mb.setAttribute("aria-label","More options");mb.setAttribute("aria-expanded",menu);mb.onclick=function(){menu=!menu;render()};tb.append(mb);
+      if(menu){var m=h("div","menu");
+        m.append(h("div","note",shareSt?(shareSt.description||shareSt.label||"Sharing is available."):"Sharing isn’t offered for this account here, so it can’t be changed from this page."));
+        var sb=h("button","mi","Share: viewer / editor…");sb.type="button";sb.disabled=!shareSt||!!shareSt.disabled;
+        sb.onclick=function(){menu=false;if(shareCtl)shareCtl.set({open:true});render()};m.append(sb);
+        if(shareSt&&shareSt.disabled)m.append(h("div","note",shareSt.disabled));
+        var db=h("button","mi","Download HTML");db.type="button";db.onclick=function(){menu=false;exportHtml()};m.append(db);tb.append(m)}}
+    else{if(msg)tb.append(h("span","",msg));
+      btn("+ Entry",function(){sync();D.items.push({id:"n"+Date.now(),cat:view=="all"?"business":view,per:"",role:"",org:"",bul:[""],out:"",photos:[],draft:true});render()});
+      btn("Cancel",function(){D=JSON.parse(src);edit=false;msg="";render()});btn("Save",save)}
+    app.append(tb)}}
+function save(){sync();msg="Saving…";render();claude.use("artifact").then(function(A){if(!A){msg="Saving is not available here.";render();return}
+  var c=document.documentElement.cloneNode(true);c.querySelector("#app").innerHTML="";c.querySelector("#app").className="";var hd=c.querySelector("head"),bd=c.querySelector("body");[].slice.call(hd.children).concat([].slice.call(bd.children)).forEach(function(n){if(!n.hasAttribute("data-k"))n.remove()});[c,bd].forEach(function(e){[].slice.call(e.attributes).forEach(function(a){if(a.name!="lang")e.removeAttribute(a.name)})});
+  c.querySelector("#data").textContent=JSON.stringify(D).replace(/</g,"\\u003c");
+  return A.publish("<!DOCTYPE html>\n"+c.outerHTML)}).catch(function(e){msg="Save failed: "+(e&&e.message||"error");render()})}
+var shareCtl=null,shareSt=null,menu=false;
+function initShare(){try{claude.use("ui").then(function(U){if(!U)return;return U.share({change:function(s){shareSt=s;if(can&&!edit)render()}}).then(function(c){shareCtl=c})}).catch(function(){})}catch(e){}}
+initShare();
+function clean(){var c=document.documentElement.cloneNode(true),ap=c.querySelector("#app");ap.innerHTML="";ap.className="";var hd=c.querySelector("head"),bd=c.querySelector("body");[].slice.call(hd.children).concat([].slice.call(bd.children)).forEach(function(n){if(!n.hasAttribute("data-k"))n.remove()});[c,bd].forEach(function(e){[].slice.call(e.attributes).forEach(function(a){if(a.name!="lang")e.removeAttribute(a.name)})});return c}
+function dataUrl(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(f.result)};f.readAsDataURL(b)})}
+function exportHtml(){msg="Preparing download…";render();var cp=JSON.parse(JSON.stringify(D)),jobs=[];
+  cp.items.forEach(function(it){it.photos.forEach(function(p){if(p.src&&p.src.indexOf("/_blob/")==0)jobs.push(fetch(p.src).then(function(r){return r.blob()}).then(dataUrl).then(function(u){p.src=u}))})});
+  Promise.all(jobs).then(function(){return claude.use("downloads")}).then(function(dl){if(!dl){msg="Download is not available here.";render();return}
+    var c=clean();c.querySelector("#data").textContent=JSON.stringify(cp).replace(/</g,"\\u003c");
+    return dl.save({filename:"portfolio-nguyen-do-le-vy.html",data:"<!DOCTYPE html>\n"+c.outerHTML}).then(function(){msg="";render()})}).catch(function(e){msg="Download failed: "+(e&&e.message||"error");render()})}
+function fromHash(){var k=(location.hash||"").slice(1);view=CATS[k]?k:"all";render()}
+window.addEventListener("hashchange",fromHash);fromHash();
+try{claude.use("user").then(function(U){return U&&U.canEdit()}).then(function(ok){if(ok){can=true;render()}}).catch(function(){})}catch(e){}
+})();
+</script>
+
+
+</body></html>
